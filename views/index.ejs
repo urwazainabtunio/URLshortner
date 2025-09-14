@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URL Shortner App</title>
+</head>
+<body>
+    <style>
+ body {
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  background: url('https://images.unsplash.com/photo-1519389950473-47ba0277781c?fit=crop&w=1350&q=80') no-repeat center center fixed;
+  background-size: cover;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  margin: 0;
+}
+
+/* Glassmorphism-style container */
+.container {
+  background: rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  border-radius: 20px;
+  padding: 30px 40px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.3);
+  width: 90%;
+  max-width: 420px;
+  text-align: center;
+  transition: transform 0.3s ease;
+}
+
+.container:hover {
+  transform: translateY(-5px);
+}
+
+h2 {
+  color: #ffffff;
+  font-size: 28px;
+  margin-bottom: 20px;
+  text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.3);
+}
+
+form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+input[type="text"] {
+  padding: 12px 15px;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  outline: none;
+  box-shadow: 0 3px 8px rgba(0,0,0,0.1);
+  transition: all 0.3s ease;
+}
+
+input[type="text"]:hover,
+input[type="text"]:focus {
+  background-color: #f9f9f9;
+  transform: scale(1.02);
+}
+
+button {
+  padding: 12px;
+  background: linear-gradient(to right, grey, rgb(123, 96, 96));
+  color: white;
+  border: none;
+  border-radius: 10px;
+  font-size: 16px;
+  cursor: pointer;
+  font-weight: bold;
+  transition: all 0.3s ease;
+}
+
+button:hover {
+  background: linear-gradient(to right, grey, rgb(109, 102, 102));
+  transform: scale(1.05);
+}
+
+p {
+  margin-top: 20px;
+  font-size: 16px;
+  color: #ffffff;
+  text-shadow: 1px 1px 2px rgba(0,0,0,0.4);
+}
+
+a {
+  color: white;
+  text-decoration: none;
+  transition: color 0.3s ease;
+}
+
+a:hover {
+  color: rgb(202, 193, 193);
+  text-decoration: underline;
+}
+   </style>
+    <div class="container">
+        <h2>URL Shortner App</h2>
+        <form action="/submit" method="post">
+            <input type="text" id="longUrl" name="longUrl">
+            <button>Submit</button>
+        </form>
+        <% if(shortUrl) { %>
+            <p>Short URL: <a href="/<%= shortUrl %>" target="_blank">http://localhost:8000/<%= shortUrl %></a></p>
+        <% } %>
+    </div>
+</body>
+</html>
